@@ -1,6 +1,6 @@
 # gamify-legal
 
-Public Privacy Policy and Terms of Use pages for the Trueborn app, served by GitHub Pages at
+Public Privacy Policy and Terms of Use pages for the Knightly app, served by GitHub Pages at
 https://hearnnash.github.io/gamify-legal/
 
 Do not edit these files by hand. The text lives in the private app repo (`src/legal/content.ts`);
