@@ -1,22 +1,131 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Knightly</title><style>
-:root{color-scheme:dark;--bg:#16101f;--card:#211833;--ink:#efe8f7;--muted:#b9acd0;--gold:#e2c275;--line:#3a2d52}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
-main{max-width:720px;margin:0 auto;padding:40px 22px 80px}
-h1{font-size:2rem;line-height:1.2;margin:.2em 0 .1em;color:var(--gold);letter-spacing:.02em}
-h2{font-size:1.2rem;margin:2em 0 .4em;color:var(--gold);border-top:1px solid var(--line);padding-top:1.2em}
-p,li{color:var(--ink)}ul{padding-left:1.2em}li{margin:.35em 0}
-.meta{color:var(--muted);font-size:.95rem}a{color:var(--gold)}
-nav{display:flex;gap:18px;font-size:.95rem;margin-bottom:24px}nav a{color:var(--muted)}
-.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0;text-decoration:none;color:var(--ink)}
-.card strong{color:var(--gold);font-size:1.1rem}
+<title>Knightly: Fitness RPG. Your life is the game.</title>
+<meta name="description" content="Knightly turns your workouts and daily habits into XP, ranks and collectible cards. Start as a Serf. Earn your crown.">
+<meta property="og:title" content="Knightly: your life is the game">
+<meta property="og:description" content="Real quests and workouts level up your hero. Skip a day, take damage. Serf to King in about 5 weeks.">
+<meta property="og:image" content="https://hearnnash.github.io/gamify-legal/img/og.png">
+<link rel="icon" href="img/icon.png">
+<style>
+:root{color-scheme:dark;--bg:#16101f;--bg2:#1d1530;--card:#231a38;--ink:#efe8f7;--muted:#b9acd0;--gold:#e2c275;--line:#3a2d52}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+.serif,h1,h2,h3{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif}
+a{color:var(--gold)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold);font:700 1.2rem Georgia,serif;letter-spacing:.06em}
+nav .brand img{width:36px;height:36px;border-radius:9px}
+nav .links a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.95rem}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:40px 0 60px}
+.hero h1{font-size:clamp(2.4rem,5.4vw,3.8rem);line-height:1.05;margin:0 0 .3em;color:var(--gold)}
+.hero p.lead{font-size:1.2rem;color:var(--ink);margin:0 0 1.4em;max-width:30em}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#1b1226;font-weight:700;text-decoration:none;padding:14px 22px;border-radius:14px}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold);margin-left:10px}
+.small{color:var(--muted);font-size:.9rem;margin-top:12px}
+.phones{position:relative;height:540px}
+.phones img{position:absolute;width:250px;border-radius:30px;border:6px solid #0c0812;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.phones img:first-child{left:0;top:40px;transform:rotate(-5deg)}
+.phones img:last-child{right:0;top:0;transform:rotate(4deg)}
+section{padding:60px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(1.7rem,3.4vw,2.4rem);color:var(--gold);margin:0 0 .3em;text-align:center}
+section p.sub{text-align:center;color:var(--muted);max-width:36em;margin:0 auto 36px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.step b{display:block;color:var(--gold);font:700 1.15rem Georgia,serif;margin-bottom:6px}
+.step .n{display:inline-block;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1b1226;text-align:center;font-weight:800;line-height:30px;margin-bottom:10px}
+.cards{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.cards img{width:170px;border-radius:12px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.5))}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.split img.shot{width:260px;border-radius:28px;border:6px solid #0c0812;display:block;margin:0 auto}
+.split ul{padding-left:1.1em}.split li{margin:.5em 0}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:720px;margin:0 auto}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.plan.gold{border:2px solid var(--gold)}
+.plan h3{margin:0 0 4px;color:var(--gold)}.plan .p{font-size:1.5rem;font-weight:800}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px auto;max-width:760px}
+summary{cursor:pointer;font-weight:700}
+footer{border-top:1px solid var(--line);padding:30px 0 60px;color:var(--muted);font-size:.95rem;text-align:center}
+footer a{margin:0 10px}
+@media(max-width:820px){.hero,.split{grid-template-columns:1fr}.phones{height:440px}.phones img{width:200px}.steps,.price{grid-template-columns:1fr}.btn.ghost{margin:10px 0 0}nav .links a{margin-left:12px}}
 </style></head>
-<body><main>
-<nav><a href="./">Knightly</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></nav>
-<h1>Knightly</h1>
-<p class="meta">Turn your workouts and habits into XP, ranks and streaks.</p>
-<a class="card" href="privacy.html"><strong>Privacy Policy</strong><br>What the app collects, where it goes, and your choices.</a>
-<a class="card" href="terms.html"><strong>Terms of Use</strong><br>The rules for using the app and the Premium subscription.</a>
-<p>Support and questions: <a href="mailto:knightlyapp@gmail.com">knightlyapp@gmail.com</a></p>
-</main></body></html>
+<body>
+<div class="wrap">
+<nav><a class="brand" href="./"><img src="img/icon.png" alt="">KNIGHTLY</a>
+<div class="links"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div></nav>
+
+<div class="hero">
+  <div>
+    <h1>Your life is the game.</h1>
+    <p class="lead">Knightly turns your workouts and daily habits into XP, ranks and collectible cards. Start as a Serf. Show up every day. Earn your crown.</p>
+    <a class="btn" href="https://www.instagram.com/knightlyapp/">Coming soon to iPhone · Follow for launch</a>
+    <p class="small">Free to start · iPhone · Launching in the US, Canada, UK, Australia and New Zealand</p>
+  </div>
+  <div class="phones"><img src="img/02-seal.webp" alt="Daily quests in Knightly"><img src="img/01-hero.webp" alt="Your hero in Knightly"></div>
+</div>
+
+<section id="how">
+  <h2>How it works</h2>
+  <p class="sub">One hero. One rank ladder. Everything you do in real life counts.</p>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><b>Do real quests</b>Workouts, sleep, steps, reading, chores. Tick them off, then hold the seal to lock in your XP.</div>
+    <div class="step"><span class="n">2</span><b>Level up your hero</b>XP raises your level and rank, from Serf to King. A consistent player gets there in about 5 weeks.</div>
+    <div class="step"><span class="n">3</span><b>Skip and you take damage</b>Missed days cost health. Hit zero and your hero falls. Three good days bring you back.</div>
+  </div>
+</section>
+
+<section>
+  <h2>Earn every card</h2>
+  <p class="sub">Each new rank unlocks a trading card for your collection. Nothing is for sale. Every card is earned by showing up.</p>
+  <div class="cards"><img src="img/med_0.webp" alt="Serf card"><img src="img/med_2.webp" alt="Knight card"><img src="img/med_5.webp" alt="King card"><img src="img/shin_5.webp" alt="Grandmaster card"></div>
+</section>
+
+<section>
+  <div class="split">
+    <div><h2 style="text-align:left">A companion that grows with you</h2>
+      <p>Pick a companion at the start. It bonds with you on every perfect day, evolves through four forms and never goes backward.</p>
+      <div class="cards" style="justify-content:flex-start"><img src="img/wolf_3.webp" style="width:130px" alt="Companion card"><img src="img/owl_3.webp" style="width:130px" alt="Companion card"><img src="img/hawk_3.webp" style="width:130px" alt="Companion card"></div>
+    </div>
+    <img class="shot" src="img/04-cards.webp" alt="Card collection">
+  </div>
+</section>
+
+<section>
+  <div class="split">
+    <img class="shot" src="img/03-workout.webp" alt="Workout tracking">
+    <div><h2 style="text-align:left">Built for training</h2>
+      <ul>
+        <li>Plan your week with a split that fits you</li>
+        <li>Log sets, reps and weight with quick number wheels</li>
+        <li>How-to clips for the main lifts</li>
+        <li>Your workout on the Lock Screen while you train</li>
+        <li>Home Screen widgets for your quests and hero</li>
+      </ul></div>
+  </div>
+</section>
+
+<section id="pricing">
+  <h2>Pricing</h2>
+  <p class="sub">Start free. Upgrade when you want more.</p>
+  <div class="price">
+    <div class="plan"><h3>Free</h3><div class="p">$0</div><p>Daily quests, workouts, your hero, ranks, cards and companions. Three worlds: Medieval, Ages of Humankind and Shinobi.</p></div>
+    <div class="plan gold"><h3>Knightly Premium</h3><div class="p">$4.99/mo or $29.99/yr</div><p>More worlds, Stats, co-op boss hunts and Apple Health. Starts with a free 1-week trial.</p></div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>FAQ</h2>
+  <details><summary>When does Knightly launch?</summary><p>Very soon. Follow <a href="https://www.instagram.com/knightlyapp/">@knightlyapp</a> and we will post the moment it's live.</p></details>
+  <details><summary>Is it only for gym people?</summary><p>No. Quests cover sleep, steps, reading, chores and more. Training is a big part, but you can level up on habits alone.</p></details>
+  <details><summary>What happens if I miss a day?</summary><p>Your hero takes damage. If health hits zero your hero falls, and three good days bring you back. Rest days can be earned so a planned break doesn't hurt.</p></details>
+  <details><summary>Is it on Android?</summary><p>iPhone only for now.</p></details>
+  <details><summary>How do I get help?</summary><p>Email <a href="mailto:knightlyapp@gmail.com">knightlyapp@gmail.com</a>.</p></details>
+</section>
+</div>
+
+<footer>
+  <div><a href="https://www.instagram.com/knightlyapp/">Instagram</a><a href="https://www.tiktok.com/@knightlyapp">TikTok</a><a href="https://www.youtube.com/@knightlyapp">YouTube</a></div>
+  <p><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="mailto:knightlyapp@gmail.com">Support: knightlyapp@gmail.com</a></p>
+  <p>© 2026 Nash Hearn</p>
+</footer>
+</body></html>
